@@ -8,8 +8,7 @@
  * - Every internal href goes through ctx.h(path) so links stay INSIDE the
  *   design's own tree (leaving it silently would corrupt the trial).
  * - Every page includes ctx.switcher immediately before </body> — the build
- *   computes equivalent-page links across designs; the design only styles the
- *   container via its own CSS (class names in shared.ts SWITCHER_* docs).
+ *   computes equivalent-page links and applies consistent shared picker styles.
  * - `css` is the design's complete stylesheet (emitted as style.css in its
  *   tree); `head` is its font links. A design may commit to a single theme
  *   (paint explicit backgrounds) or ship both via prefers-color-scheme.
@@ -36,7 +35,10 @@ export type DesignId =
   | "chain"
   | "signal"
   | "bulletin"
-  | "factory";
+  | "factory"
+  | "atlas"
+  | "foundry"
+  | "folio";
 
 export interface DesignCtx {
   /** BASE_PATH for the default design; BASE_PATH + `_d/<id>/` otherwise. */
@@ -80,6 +82,8 @@ export interface DesignCtx {
 export interface Design {
   id: DesignId;
   label: string;
+  /** Places an opt-in addition in the New designs section of the picker. */
+  newTheme?: boolean;
   /** Google Fonts <link> lines (with preconnect) for this design. */
   head: string;
   /** Complete stylesheet for this design's tree; omitted = public/style.css. */

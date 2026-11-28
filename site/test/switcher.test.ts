@@ -73,6 +73,7 @@ function load(opts: {
   subpath?: string;
   stored?: string | null;
   search?: string;
+  hash?: string;
   storageThrows?: boolean;
 }): Run {
   const html = switcherFor(opts.design, opts.subpath ?? "");
@@ -108,6 +109,7 @@ function load(opts: {
     return {
       getAttribute: (k: string) =>
         k === "href" ? a.href : k === "data-design" ? a.design : null,
+      setAttribute: (k: string, value: string) => { if (k === "href") a.href = value; },
       addEventListener: (_k: string, fn: () => void) => a.listeners.push(fn),
     };
   };
@@ -121,6 +123,7 @@ function load(opts: {
   };
   const location = {
     search: opts.search ?? "",
+    hash: opts.hash ?? "",
     replace: (url: string) => {
       redirectedTo = url;
     },
@@ -230,6 +233,16 @@ describe("the redirect on the canonical tree", () => {
     });
     expect(r.redirectedTo).toBe(`${BASE_PATH}_d/${ALT.id}/`);
     expect(r.stored).toBe(ALT.id);
+  });
+
+  test("remembered design and reset links retain a methodology permalink", () => {
+    const canonical = load({ design: DEFAULT_DESIGN, stored: ALT.id, subpath: "methodology/", hash: "#trust" });
+    expect(canonical.redirectedTo).toBe(`${BASE_PATH}_d/${ALT.id}/methodology/#trust`);
+    const alternate = load({ design: ALT, stored: ALT.id, subpath: "methodology/", hash: "#trust" });
+    const reset = alternate.link(DEFAULT_DESIGN.id);
+    expect(reset.href).toBe(`${BASE_PATH}methodology/?${STAY_PARAM}#trust`);
+    reset.click();
+    expect(alternate.stored).toBeNull();
   });
 
   test("a stored design that no longer exists is forgotten, not followed", () => {
