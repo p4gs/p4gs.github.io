@@ -92,16 +92,16 @@ function prose(html: string): string {
 describe("every design renders the new home page", () => {
   // Named, not counted: a design added to the registry and forgotten here
   // would otherwise ship a home page nothing below ever renders.
-  test("all six designs are covered by this suite", () => {
-    expect(HOMES.length).toBe(6);
+  test("all nine designs are covered by this suite", () => {
+    expect(HOMES.length).toBe(9);
     expect(HOMES.map(([id]) => id).sort()).toEqual([
-      "bulletin", "chain", "console", "factory", "ledger", "signal",
+      "atlas", "bulletin", "chain", "console", "factory", "folio", "foundry", "ledger", "signal",
     ]);
   });
 
   for (const [id, html] of HOMES) {
     describe(id, () => {
-      test("the search control is above everything else that is interactive", () => {
+      test("the search control appears before exemplar results", () => {
         expect(html).toContain('id="dir-filter"');
         expect(html).toContain('id="dir-scan"');
         expect(html).toContain('id="dir-scan-cta"');
@@ -232,4 +232,23 @@ describe("the plain-English questions", () => {
       }
     }
   });
+});
+
+describe("installation-first home pages", () => {
+  for (const id of ["atlas", "foundry", "folio"]) {
+    test(`${id}: install leads; public search and release verification stay discoverable`, () => {
+      const html = HOMES.find(([theme]) => theme === id)![1];
+      const install = html.indexOf('href="#install">Install SSCSB</a>');
+      expect(install).toBeGreaterThan(-1);
+      expect(install).toBeLessThan(html.indexOf('id="dir-filter"'));
+      expect(html.match(/id="install"/g)).toHaveLength(1);
+      expect(html).toContain("<code>brew install p4gs/p4gs/sscsb</code>");
+      expect(html).toContain("<code>sscsb status</code>");
+      expect(html).toContain("<code>sscsb init</code>");
+      expect(html).toContain('sscs-bootstrapper/releases/latest');
+      expect(html).toContain('sscs-bootstrapper#install');
+      expect(html).toContain('sscsb-action#quickstart');
+      expect(html).toContain('does not include a native Windows binary');
+    });
+  }
 });

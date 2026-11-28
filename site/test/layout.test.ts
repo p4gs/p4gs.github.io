@@ -1,80 +1,29 @@
-/**
- * Two layout defects that only a real browser at a real viewport found, pinned
- * here so they cannot come back silently.
- *
- * 1. THE FIXED SWITCHER COVERED THE FOOTER. `.design-switcher` is
- *    `position: fixed; bottom: 10px; z-index: 50`, so scrolled to the end of a
- *    page it sits over whatever is last on screen. The clearance for it lived
- *    on `main` — 116px of bottom padding — and the footer is OUTSIDE main, so
- *    the padding reserved space in the wrong place. Measured in Chrome at
- *    390x844, scrolled to the bottom: switcher top 778, footer spans at
- *    770-790 and 806-826. Both covered.
- *
- *    Two things fix it and both are asserted below: the clearance moves to
- *    `body` (the end of the document, whatever element that is), and the
- *    switcher MEASURES ITSELF into `--switcher-clearance`, because its height
- *    is not a constant — 56px at 390px wide, 102px at 320px where the links
- *    wrap onto three rows. A hard-coded 116px was both in the wrong place and
- *    the wrong number.
- *
- * 2. THE HERO RECEIPT WAS CLIPPED WITH NO AFFORDANCE. At 390px the receipt
- *    measured clientWidth 351 against scrollWidth 373 — 22px of its right edge
- *    hidden behind an `overflow-x: auto` that showed no scrollbar, on the
- *    page's own proof element. It now fits: the longest line is bounded here,
- *    and the type scales down on narrow viewports. Verified in Chrome at
- *    320/360/390/414 portrait and 667x375 / 844x390 landscape: scrollWidth
- *    equals clientWidth at every one.
- */
+/** Browser-driven layout regressions: picker clearance and narrow receipt. */
 import { describe, expect, test } from "bun:test";
 import { switcherFor } from "../src/build";
 import { DESIGNS } from "../src/designs/registry";
+import { THEME_PICKER_CSS } from "../src/designs/theme-picker";
 import { renderHome } from "../src/designs/ledger/home";
 import { RECORDS, ctxFor } from "./fixtures";
 import { textOfEach } from "./html-text";
 
-const DEFAULT_CSS = await Bun.file(
-  new URL("../public/style.css", import.meta.url).pathname,
-).text();
-
-/** Every design's stylesheet: its own, or the shared default for the ledger. */
-const STYLESHEETS: Array<[string, string]> = DESIGNS.map((d) => [
-  d.id,
-  d.css ?? DEFAULT_CSS,
-]);
-
-describe("nothing at the end of a page sits under the fixed switcher", () => {
-  // A canary, not an invariant. The literal is here so that ADDING a design
-  // forces someone to come and look at this suite, rather than quietly leaving
-  // the new one unmeasured. Bump it when the registry grows; never soften it
-  // to `DESIGNS.length`, which would pass whatever the registry held.
-  test("all six designs are covered by this suite", () => {
-    expect(STYLESHEETS.length).toBe(6);
+describe("the theme picker has one layout across all routes", () => {
+  test("the collapsed trigger is fixed; the panel is independently bounded and scrollable", () => {
+    expect(THEME_PICKER_CSS).toMatch(/#site-theme-picker\s*\{[^}]*position:\s*fixed/);
+    expect(THEME_PICKER_CSS).toMatch(/> \.tp-panel\s*\{[^}]*max-block-size:[^}]*100dvh[^}]*overflow:\s*auto/s);
+    expect(THEME_PICKER_CSS).toMatch(/summary\s*\{[^}]*min-block-size:\s*44px/);
   });
 
-  for (const [id, css] of STYLESHEETS) {
-    test(`${id}: the clearance is on <body>, not on <main>`, () => {
-      // The footer lives outside main, so main's padding can never reach it.
-      expect(css).toMatch(/body\s*\{[^}]*padding-block-end:\s*var\(--switcher-clearance/);
-    });
-
-    test(`${id}: the no-JS fallback clears the WIDEST the switcher gets`, () => {
-      const m = css.match(/--switcher-clearance,\s*(\d+)px\)/);
-      expect(m, `${id}: no literal fallback for --switcher-clearance`).not.toBeNull();
-      // 102px tall at 320px wide (links on three rows) + its 10px inset + a gap.
-      expect(Number(m![1])).toBeGreaterThanOrEqual(120);
-    });
-  }
-
-  test("the switcher measures its own height rather than trusting a constant", () => {
-    const script = switcherFor(DESIGNS[0]!, "");
-    expect(script).toContain("--switcher-clearance");
-    expect(script).toContain("getBoundingClientRect");
-    // Re-measured on the events that change it: a hard-coded value would be
-    // wrong the moment the links rewrap.
-    expect(script).toContain("resize");
-    expect(script).toContain("orientationchange");
+  test("footer clearance follows the actual trigger, including before JavaScript", () => {
+    expect(THEME_PICKER_CSS).toMatch(/body\s*\{[^}]*padding-block-end:\s*var\(--theme-clearance, calc\(70px/);
+    const html = switcherFor(DESIGNS[0]!, "");
+    expect(html).toContain("--theme-clearance");
+    expect(html).toContain("trigger.getBoundingClientRect");
+    expect(html).toContain("orientationchange");
   });
 });
+
+const DEFAULT_CSS = await Bun.file(new URL("../public/style.css", import.meta.url).pathname).text();
 
 describe("the hero receipt fits the narrowest phone", () => {
   /**

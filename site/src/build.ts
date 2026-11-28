@@ -35,6 +35,7 @@ import { BASE_PATH, SITE_ORIGIN, STAY_PARAM } from "./config";
 import { DEFAULT_DESIGN, DESIGNS } from "./designs/registry";
 import { repoSlugPath } from "./designs/ledger/directory";
 import type { Design, DesignCtx } from "./designs/types";
+import { THEME_PICKER_CSS } from "./designs/theme-picker";
 import type { ListingFacts } from "./listing";
 import { mergeEvidence, type EvidenceSource } from "./reclassify";
 import { validateScanRecord, type ScanRecord } from "./schema";
@@ -278,18 +279,24 @@ function prefixFor(d: Design): string {
  * its canonical at the default page, so the trial is not four publications.
  */
 export function switcherFor(current: Design, subpath: string): string {
-  const links = DESIGNS.map((d) => {
+  const links = (designs: Design[]) => designs.map((d) => {
     const isDefault = d.id === DEFAULT_DESIGN.id;
     // The default link doubles as the reset: it clears the stored choice, and
     // carries the opt-out parameter so even a stale write cannot bounce it.
     const target = `${prefixFor(d)}${subpath}${isDefault ? `?${STAY_PARAM}` : ""}`;
     const cls = d.id === current.id ? ' aria-current="true"' : "";
-    return `<a data-design="${d.id}" href="${target}"${cls}>${d.label}</a>`;
+    return `<a data-design="${d.id}" href="${target}"${cls}><span>${d.label}</span>${cls ? '<span class="tp-selected">Current</span>' : ""}</a>`;
   }).join("");
   const ids = JSON.stringify(DESIGNS.map((d) => d.id));
-  return `<nav class="design-switcher" aria-label="Design variant">
-<span class="ds-label">Design</span>${links}
+  const fresh = DESIGNS.filter((d) => d.newTheme);
+  const established = DESIGNS.filter((d) => !d.newTheme);
+  return `<details id="site-theme-picker">
+<summary><svg class="tp-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2"/><path d="M3 7.5h14M8 8v8"/></svg><span>Theme</span><span class="tp-current">${current.label}</span><svg class="tp-icon tp-caret" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 12.5 5-5 5 5"/></svg></summary>
+<nav class="tp-panel" aria-label="Site themes">
+${fresh.length ? `<div class="tp-group"><p class="tp-heading">New designs</p>${links(fresh)}</div>` : ""}
+<div class="tp-group"><p class="tp-heading">Existing designs</p>${links(established)}</div>
 </nav>
+</details>
 <script>(function(){
   var KEY="sscsb-design";
   var DEF=${JSON.stringify(DEFAULT_DESIGN.id)}, KNOWN=${ids};
@@ -316,38 +323,54 @@ export function switcherFor(current: Design, subpath: string): string {
       if(want&&want!==DEF){
         if(!known(want)){try{localStorage.removeItem(KEY);}catch(e){}}
         else{
-          var el=document.querySelector('.design-switcher a[data-design="'+want+'"]');
-          if(el){location.replace(el.getAttribute("href"));return;}
+          var el=document.querySelector('#site-theme-picker a[data-design="'+want+'"]');
+          if(el){location.replace(el.getAttribute("href")+(location.hash||""));return;}
         }
       }
     }
-    var links=document.querySelectorAll(".design-switcher a");
-    for(var i=0;i<links.length;i++){links[i].addEventListener("click",function(){
-      var id=this.getAttribute("data-design");
-      try{
-        if(id===DEF){localStorage.removeItem(KEY);}
-        else{localStorage.setItem(KEY,id);}
-      }catch(e){}
-    });}
-    // The switcher is position:fixed, so it sits OVER whatever is at the
-    // bottom of the viewport — which, scrolled to the end of the page, is the
-    // footer. A static bottom padding on <main> could never fix that: the
-    // footer is outside main. And the height is not a constant to hard-code —
-    // measured live it is 56px at 390px wide and 102px at 320px, where the
-    // links wrap onto three rows. So it measures itself and reserves exactly
-    // that much at the end of the document. The CSS fallback covers no-JS.
-    var nav=document.querySelector(".design-switcher");
-    if(nav){
+    var links=document.querySelectorAll("#site-theme-picker a");
+    var baseLinks=[];
+    for(var i=0;i<links.length;i++){
+      baseLinks.push(links[i].getAttribute("href"));
+      links[i].addEventListener("click",function(){
+        var id=this.getAttribute("data-design");
+        try{
+          if(id===DEF){localStorage.removeItem(KEY);}
+          else{localStorage.setItem(KEY,id);}
+        }catch(e){}
+      });
+    }
+    // Keep shared section permalinks (notably methodology/#trust) through a
+    // choice, a context-menu open, or an amended in-page anchor. The relative
+    // destination itself is still generated solely from the design registry.
+    function syncFragment(){
+      for(var i=0;i<links.length;i++){
+        links[i].setAttribute("href",baseLinks[i]+(location.hash||""));
+      }
+    }
+    syncFragment();
+    window.addEventListener("hashchange",syncFragment);
+    var picker=document.querySelector("#site-theme-picker");
+    if(picker){
+      var trigger=picker.querySelector("summary");
       var reserve=function(){
-        var r=nav.getBoundingClientRect();
-        var gap=(window.innerHeight-r.bottom); // its own inset-block-end
+        var r=trigger.getBoundingClientRect();
+        var gap=Math.max(0,window.innerHeight-r.bottom);
         document.documentElement.style.setProperty(
-          "--switcher-clearance",Math.ceil(r.height+(gap>0?gap:10)+12)+"px");
+          "--theme-clearance",Math.ceil(r.height+gap+12)+"px");
       };
       reserve();
       window.addEventListener("resize",reserve);
       window.addEventListener("orientationchange",reserve);
-      if(window.ResizeObserver){new ResizeObserver(reserve).observe(nav);}
+      if(window.ResizeObserver){new ResizeObserver(reserve).observe(trigger);}
+      picker.addEventListener("keydown",function(e){
+        if(e.key!=="Escape"||!picker.open)return;
+        picker.open=false;
+        trigger.focus();
+      });
+      document.addEventListener("click",function(e){
+        if(picker.open&&!picker.contains(e.target))picker.open=false;
+      });
     }
   }catch(e){}
 })();</script>`;
@@ -394,7 +417,7 @@ export async function build(): Promise<{ pages: number; repos: number; designs: 
       facts,
     });
 
-    await write(join(BASE_DIR, tree, "style.css"), design.css ?? defaultCss);
+    await write(join(BASE_DIR, tree, "style.css"), (design.css ?? defaultCss) + THEME_PICKER_CSS);
     await write(join(BASE_DIR, tree, "filter.js"), filterJs);
     await write(
       join(BASE_DIR, tree, "index.html"),
