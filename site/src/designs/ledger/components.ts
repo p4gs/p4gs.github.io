@@ -55,7 +55,7 @@ export function gradeBadge(
 
 /**
  * A three-state bar: pass (solid) / fail+gap (solid fail) / unverified
- * (hatched). Unverified is rendered, never hidden — "not checked" is a
+ * (neutral fill). Unverified is rendered, never hidden — "not checked" is a
  * state the reader must see, not an absence.
  */
 export function phaseBar(p: PhaseScore): string {
@@ -71,7 +71,7 @@ export function phaseBar(p: PhaseScore): string {
   return `<div class="bar" role="img" aria-label="${escapeHtml(
     `${PHASE_NAMES[p.phase] ?? `Phase ${p.phase}`}: ${pct}`,
   )}">${seg("seg-pass", p.pass, "pass")}${seg("seg-fail", p.fail + p.gap, "fail or gap")}${seg(
-    "seg-unverified hatch",
+    "seg-unverified unverified-fill",
     p.unverified,
     "unverified",
   )}</div>`;

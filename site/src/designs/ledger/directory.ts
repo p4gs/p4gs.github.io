@@ -256,7 +256,7 @@ ${rows}
   <span class="key-label">KEY</span>
   <span class="key-item"><span class="key-swatch key-pass"></span>pass</span>
   <span class="key-item"><span class="key-swatch key-fail"></span>fail / gap</span>
-  <span class="key-item"><span class="key-swatch hatch"></span>${defineTerm("unverified")}</span>
+  <span class="key-item"><span class="key-swatch unverified-fill"></span>${defineTerm("unverified")}</span>
   <span class="key-item"><span class="lane lane-local">local · signed</span>a maintainer ran this on their own machine and signed it — the only evidence that can exist for the checks only they can see</span>
 </div>
 ${directoryTermsNote(href)}

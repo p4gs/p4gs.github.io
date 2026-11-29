@@ -172,10 +172,11 @@ describe("the key names every state the page can draw", () => {
 
   test("info and unverified are different SHAPES, not one grey against another", () => {
     const l = legend();
-    // The unverified ring is dashed; the info ring is solid with a centre dot.
+    // The unverified ring is open; info has a centre dot.
     const info = l.match(/<svg class="mk mk-info"[\s\S]*?<\/svg>/)![0]!;
     const unver = l.match(/<svg class="mk mk-unverified"[\s\S]*?<\/svg>/)![0]!;
-    expect(unver).toContain("stroke-dasharray");
+    expect(unver).not.toContain("stroke-dasharray");
+    expect((unver.match(/<circle/g) ?? []).length).toBe(1);
     expect(info).not.toContain("stroke-dasharray");
     expect((info.match(/<circle/g) ?? []).length).toBe(2);
   });

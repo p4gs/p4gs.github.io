@@ -21,7 +21,7 @@ const SHARED = sharedComponentCss({
   pass: "var(--accent)",
   fail: "var(--fail)",
   warn: "var(--warn)",
-  hatch: "var(--hatch)",
+  unverifiedFill: "var(--unverified-fill)",
   mono: "var(--font-mono)",
   display: "var(--font-display)",
   radius: "var(--r-tile)",

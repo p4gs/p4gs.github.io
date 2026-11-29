@@ -60,7 +60,7 @@ ${threatStrip(href)}
   <div class="card feature-card">
     <h2 class="feature-title">Honest math</h2>
     <p class="feature-copy">A check that could not run is a <strong>third state</strong>,
-    shown hatched and never counted either way. An unperformed check is never a verdict,
+    labelled unverified and never counted either way. An unperformed check is never a verdict,
     and A+ means every answered check passed.</p>
     <a class="arrow-link" href="${href("methodology/")}">How scoring works →</a>
   </div>

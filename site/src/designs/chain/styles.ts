@@ -23,7 +23,7 @@ export const CSS = `/* Chain — chain-of-custody design. Light, spatial, diagra
   --fail: #B0402A;
   --fail-tint: #F7E9E4;
   --none: #9FB0A8;
-  --hatch: repeating-linear-gradient(45deg, #9FB0A8 0 2px, #E7EDEA 2px 4px);
+  --unverified-fill: #adbfb5;
   --shadow: 0 18px 50px rgba(20, 32, 28, 0.08);
   --r-card: 18px;
   --r-tile: 16px;
@@ -167,7 +167,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 24px 72px; }
 }
 .st-ok .ch-tile, .pg-tile.st-ok { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
 .st-warn .ch-tile, .pg-tile.st-warn { background: var(--warn-tint); border-color: var(--warn); color: var(--warn); }
-.st-none .ch-tile, .pg-tile.st-none { background: var(--hatch); border-color: var(--none); color: var(--dim); }
+.st-none .ch-tile, .pg-tile.st-none { background: var(--unverified-fill); border-color: var(--none); color: var(--dim); }
 .ch-bead {
   position: absolute; top: -8px; right: -8px; width: 19px; height: 19px;
   border-radius: 50%; background: var(--warn); color: #FFFFFF;
@@ -197,7 +197,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 24px 72px; }
 .lg-swatch { width: 11px; height: 11px; border-radius: 3px; }
 .lg-ok { background: var(--accent); }
 .lg-warn { background: var(--warn); }
-.lg-hatch { background: var(--hatch); border: 1px solid var(--none); }
+.lg-unverified { background: var(--unverified-fill); border: 1px solid var(--none); }
 .chain-caption {
   margin: 16px 0 0; text-align: center; font-size: 13px; color: var(--dim);
 }
@@ -297,10 +297,10 @@ table.directory tbody {
 .lane-ext { background: var(--line-soft); color: var(--dim); border-color: var(--line); }
 .lane-unsigned { background: rgba(214, 116, 44, 0.12); color: var(--warn-ink); border-color: var(--warn); }
 /* Local lane: a real link, drawn as a shorter one than the authenticated mark. */
-.lane-local { background: transparent; color: var(--dim); border-style: dashed; border-color: var(--line); }
+.lane-local { background: transparent; color: var(--dim); border-style: solid; border-color: var(--line); }
 .lane-local-overlay {
   background: transparent; color: var(--dim);
-  border-style: dashed; border-color: var(--line); font-size: 10px;
+  border-style: solid; border-color: var(--line); font-size: 10px;
 }
 .rc-cov {
   margin-top: 8px; font-size: 12.5px; line-height: 1.55;
@@ -324,7 +324,7 @@ table.directory tbody {
 .mc-dot { width: 12px; height: 12px; border-radius: 4px; }
 .mc-ph.st-ok .mc-dot { background: var(--accent); }
 .mc-ph.st-warn .mc-dot { background: var(--warn); }
-.mc-ph.st-none .mc-dot { background: var(--hatch); box-shadow: inset 0 0 0 1px var(--none); }
+.mc-ph.st-none .mc-dot { background: var(--unverified-fill); box-shadow: inset 0 0 0 1px var(--none); }
 .mc-pct { font-size: 10px; line-height: 1; }
 .mc-ph.st-ok .mc-pct { color: var(--accent-ink); }
 .mc-ph.st-warn .mc-pct { color: var(--warn-ink); }
@@ -375,12 +375,12 @@ table.directory tbody {
 .ctl-mark.oc-pass { background: var(--accent-tint); color: var(--accent-ink); border-color: var(--accent); }
 .ctl-mark.oc-fail { background: var(--fail-tint); color: var(--fail); border-color: var(--fail); }
 .ctl-mark.oc-gap { background: var(--warn-tint); color: var(--warn-ink); border-color: var(--warn); }
-.ctl-mark.oc-unverified { background: var(--hatch); color: var(--ink); border-color: var(--none); }
+.ctl-mark.oc-unverified { background: var(--unverified-fill); color: var(--ink); border-color: var(--none); }
 .ctl-mark.oc-info { background: var(--line-soft); color: var(--dim); border-color: var(--line); }
 .ctl-main { min-width: 0; font-size: 14px; }
 .oos {
   font-family: var(--font-mono); font-size: 10px; color: var(--dim);
-  border: 1px dashed var(--none); border-radius: 999px; padding: 1px 7px; margin-left: 6px;
+  border: 1px solid var(--none); border-radius: 999px; padding: 1px 7px; margin-left: 6px;
 }
 .raw {
   font-family: var(--font-mono); font-size: 10.5px; color: var(--warn-ink);

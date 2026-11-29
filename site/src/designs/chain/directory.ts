@@ -484,7 +484,7 @@ function improveCard(
   <strong>no verified signature</strong>, so the directory can only list it as an
   unverified claim. Granting the scan job <code>id-token: write</code> lets the
   <a href="${ACTION_REPO_URL}#signed-records">sscsb-action</a> sign the next record under
-  the workflow's own identity; no secret is involved. Amber and hatched links above are
+  the workflow's own identity; no secret is involved. Amber and neutral links above are
   the work list.</p>
   <div class="btn-row">
     <a class="btn" href="${ACTION_REPO_URL}#signed-records">Signed records</a>
@@ -501,7 +501,7 @@ function improveCard(
     t.commit ? ` bound to commit <code>${escapeHtml(t.commit.slice(0, 12))}</code>` : ""
   }${t.verified_at ? ` on ${escapeHtml(t.verified_at.slice(0, 10))}` : ""}.
   The repository, workflow path, and default branch are burned into that certificate by
-  GitHub's OIDC issuer, not asserted by the record. Amber and hatched links above are
+  GitHub's OIDC issuer, not asserted by the record. Amber and neutral links above are
   the work list: adopt the flagged controls, re-run the action, and the next record
   replaces this one.</p>
   <div class="btn-row">

@@ -603,11 +603,11 @@ main {
   border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2);
 }
 .lane-verified { border-color: color-mix(in oklab, var(--accent) 40%, transparent); background: var(--accent-wash); color: var(--accent-ink); }
-.lane-unsigned { border-style: dashed; color: var(--ink-3); }
+.lane-unsigned { border-style: solid; color: var(--ink-3); }
 /* Weaker than the action lane, and drawn that way: no fill, dashed edge. */
-.lane-local { border-style: dashed; border-color: var(--hairline); color: var(--ink-2); background: var(--paper-2); }
+.lane-local { border-style: solid; border-color: var(--hairline); color: var(--ink-2); background: var(--paper-2); }
 .lane-ext { color: var(--ink-3); background: var(--paper-2); }
-.lane-overlay { border-style: dashed; color: var(--ink-3); }
+.lane-overlay { border-style: solid; color: var(--ink-3); }
 .lane + .lane { margin-inline-start: 6px; }
 
 /* ── directory: controls bar ────────────────────────────────────────────── */
@@ -899,14 +899,14 @@ table.directory {
 }
 .cmp-covered { background: var(--accent-wash); color: var(--accent-ink); border-color: color-mix(in oklab, var(--accent) 35%, transparent); }
 .cmp-partial { background: var(--paper-3); }
-/* SCOPED TO THE PILL. Unscoped, 'border-style: dashed' also hit the five bare
+/* SCOPED TO THE PILL. Unscoped, 'border-style: solid' also hit the five bare
    <span class="cmp-none">-</span> markers, which carry no border-WIDTH reset:
    initial values gave them 'medium' (3px in Chrome) in currentColor with no
    radius — a 21x25 dashed square around an em dash that reads as a
    missing-glyph tofu box, and that borrows this design's dashed "nobody could
    answer" shape for a cell carrying no status. The span itself is replaced
    with words in methodology.ts; this rule is the belt to that's braces. */
-.cmp-mark.cmp-none { color: var(--ink-3); border-style: dashed; }
+.cmp-mark.cmp-none { color: var(--ink-3); border-style: solid; }
 .cmp-none:not(.cmp-mark) { border: 0; padding: 0; color: var(--ink-3); }
 .cmp-nil {
   font-family: var(--mono); font-size: 11px; font-weight: 500;
@@ -1285,7 +1285,7 @@ export const CSS_AFTER = `
    but as composition the first two blocks after the hero were apologies. Every
    word survives; the furniture around it does not. */
 .hp-panel:has(> .hp-waiting) {
-  padding: 16px 18px; border: 1px dashed var(--hairline);
+  padding: 16px 18px; border: 1px solid var(--hairline);
   border-radius: 12px; background: var(--paper-2);
   max-inline-size: 920px;
 }

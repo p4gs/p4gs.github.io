@@ -179,7 +179,7 @@ ${index}
   which installs the very files many controls look for. So it snapshots the file list
   first: <strong>evidence the scanner created never counts.</strong> A check that could
   not run is <strong>unverified — a third state</strong> ${define("unverified")}. It is
-  shown hatched, and left out of the sums entirely. An unperformed check is never a
+  labelled unverified and left out of the sums entirely. An unperformed check is never a
   verdict.</p>
   <p class="honesty-body" id="trust">Three things can produce a record, and they see
   different amounts. That is the ${defineTerm("lane")}, stamped on every listing. It
