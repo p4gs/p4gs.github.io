@@ -65,7 +65,7 @@ ${rail}
     which installs the very files many controls check for. So we snapshot the file
     list first: <strong>evidence the scanner created never counts.</strong> And a
     check that could not run is <strong class="term">unverified</strong>
-    ${define("unverified")}. That is a third state: shown hatched, and left out of the
+    ${define("unverified")}. That is a third state: labelled unverified and left out of the
     sums entirely. An unperformed check is never a verdict.</div>
   </div>
 

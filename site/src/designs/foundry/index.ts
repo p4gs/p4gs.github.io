@@ -313,7 +313,7 @@ const shared = sharedComponentCss({
   surface: "var(--fd-panel)", ground: "var(--fd-bg)", ink: "var(--fd-ink)", dim: "var(--fd-dim)",
   muted: "var(--fd-muted)", line: "var(--fd-line)", lineStrong: "var(--fd-stroke)", accent: "var(--fd-accent)",
   pass: "var(--fd-pass)", fail: "var(--fd-fail)", warn: "var(--fd-warn)",
-  hatch: "repeating-linear-gradient(45deg,#748694 0 1px,#1b252c 1px 4px)",
+  unverifiedFill: "#748694",
   mono: "var(--fd-mono)", display: "var(--fd-display)", radius: "12px", cardShadow: "none",
 });
 

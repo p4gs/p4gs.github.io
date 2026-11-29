@@ -99,7 +99,7 @@ code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
 .atlas-sheet .key-swatch{inline-size:.9rem;block-size:.55rem;display:inline-block;margin-right:.28rem;border:1px solid var(--hair)}
 .atlas-sheet .key-pass,.atlas-sheet .seg-pass{background:#386950}
 .atlas-sheet .key-fail,.atlas-sheet .seg-fail{background:#994035}
-.atlas-sheet .key-unv,.atlas-sheet .seg-unv{background:repeating-linear-gradient(135deg,#829887 0 2px,#edf1e7 2px 4px)}
+.atlas-sheet .key-unv,.atlas-sheet .seg-unv{background:#acb9a9}
 .atlas-sheet .seg{min-block-size:.46rem;display:block}
 .atlas-sheet :is(.cp-bar,.pr-bar){display:flex;border-radius:3px;overflow:hidden;min-inline-size:2.2rem;background:var(--field)}
 .atlas-sheet :is(.cp-bar-none,.pr-bar-none){background:none;color:var(--dim)}

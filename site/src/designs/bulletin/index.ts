@@ -36,7 +36,7 @@ const SHARED = sharedComponentCss({
   pass: "var(--ink)",
   fail: "var(--hot)",
   warn: "var(--rust)",
-  hatch: "var(--hatch)",
+  unverifiedFill: "var(--ink-3)",
   mono: "var(--mono)",
   display: "var(--display)",
   radius: "0",

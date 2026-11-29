@@ -106,7 +106,7 @@ label{font-weight:600}
 .folio-document .pr-bar-none{background:none;color:var(--muted)}
 .folio-document .seg-pass{background:var(--pass)}
 .folio-document .seg-fail{background:var(--fail)}
-.folio-document .seg-unv{background:var(--hp-hatch)}
+.folio-document .seg-unv{background:var(--hp-unverified-fill)}
 .folio-document .grade-slab{display:inline-grid;place-items:center;min-width:2.2em;padding:.35em;border:1px solid var(--rule);font:500 1.15rem/1 var(--mono);background:var(--leaf)}
 .folio-document .prov-tag{font-size:.85rem;color:var(--warn);margin-inline:.6rem}
 .folio-no-match{display:none;padding:.8rem;background:var(--leaf)}
@@ -131,7 +131,7 @@ label{font-weight:600}
 .folio-document .key-swatch{inline-size:.9rem;block-size:.65rem;display:inline-block;margin-right:.2rem}
 .folio-document .key-pass{background:var(--pass)}
 .folio-document .key-fail{background:var(--fail)}
-.folio-document .key-unv{background:var(--hp-hatch)}
+.folio-document .key-unv{background:var(--hp-unverified-fill)}
 .folio-document .btn,.folio-document .btn-outline{padding:.45rem .8rem;border-radius:4px;border:1px solid var(--link)}
 .folio-document .btn{color:var(--leaf);background:var(--link)}
 .folio-document .btn-outline{color:var(--link);background:var(--leaf)}

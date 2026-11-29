@@ -89,7 +89,7 @@ pre code { white-space: pre; overflow-wrap: normal; }
 .fd-grade { font: 600 1.55rem/1 var(--fd-display); }
 .fd-lane { display: inline-block; padding: .12rem .35rem; border: 1px solid var(--fd-stroke); border-radius: .18rem; color: var(--fd-dim); font-size: .78rem; line-height: 1.3; }
 .fd-lane[data-provenance=verified] { color: var(--fd-ink); }
-.fd-lane[data-provenance=local] { border-style: dashed; }
+.fd-lane[data-provenance=local] { border-style: solid; }
 .fd-table .fd-alert { color: var(--fd-warn); }
 .fd-coverage { border-top: 1px solid var(--fd-line); padding-top: .55rem; margin-top: .65rem; font-weight: 400; }
 .fd-coverage summary { cursor: pointer; color: var(--fd-accent); }
@@ -122,7 +122,7 @@ pre code { white-space: pre; overflow-wrap: normal; }
 .fd-verdict[data-outcome=pass] { color: var(--fd-pass); }
 .fd-verdict[data-outcome=gap] { color: var(--fd-warn); }
 .fd-verdict[data-outcome=fail] { color: var(--fd-fail); }
-.fd-verdict[data-outcome=unverified] { border-style: dashed; }
+.fd-verdict[data-outcome=unverified] { border-style: solid; }
 .fd-def-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem 1.25rem; }
 .fd-def-list dt { font-weight: 700; }
 .fd-def-list dd { margin: 0; color: var(--fd-dim); }

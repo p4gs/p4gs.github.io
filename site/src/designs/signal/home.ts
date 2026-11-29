@@ -95,7 +95,7 @@ ${threatStrip(href)}
   <article class="sg-feature">
     <h2 class="sg-feature-title">Honest arithmetic</h2>
     <p class="sg-feature-copy">A check that could not run is a third state. It is shown as
-    a dashed ring and left out of the sums. An unanswered check is never a verdict, and
+    an open ring and left out of the sums. An unanswered check is never a verdict, and
     A+ means every answered check passed.</p>
     <a class="sg-arrow" href="${href("methodology/")}">How scoring works →</a>
   </article>

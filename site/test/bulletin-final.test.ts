@@ -275,8 +275,9 @@ describe("the coverage number carries its verdict, both ways", () => {
     expect(html).toContain('<span class="cov-tag">PROVISIONAL</span>');
   });
 
-  test("never colour alone: cleared and short differ in shape and in words", () => {
-    expect(css).toContain(".cov-mark-under { border-style: dashed; border-color: var(--hot); color: var(--hot); }");
+  test("never colour alone: the threshold remains explicit in words and uses solid edges", () => {
+    expect(repo).toContain("The letter is provisional.");
+    expect(css).toContain(".cov-mark-under { border-style: solid; border-color: var(--hot); color: var(--hot); }");
     expect(css).toContain("border: 2px solid var(--ink); color: var(--ink); background: transparent;");
   });
 
@@ -299,7 +300,7 @@ describe("the honesty contract is untouched by any of it", () => {
   });
 
   test("the local badge still reads weaker than the action lane", () => {
-    expect(css).toContain(".lane-local { border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }");
+    expect(css).toContain(".lane-local { border-style: solid; border-color: var(--ink-3); color: var(--ink-2); }");
     expect(css).toContain(".lane-auth { background: var(--ink); color: var(--paper-2); }");
   });
 
