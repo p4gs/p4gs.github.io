@@ -11,5 +11,11 @@ import { factory } from "./factory/index";
 import { ledger } from "./ledger/index";
 import { signal } from "./signal/index";
 
-export const DESIGNS: Design[] = [ledger, consoleDesign, chain, signal, bulletin, factory];
+import { atlas } from "./atlas/index";
+import { foundry } from "./foundry/index";
+import { folio } from "./folio/index";
+
+export const DESIGNS: Design[] = [ledger, consoleDesign, chain, signal, bulletin, factory,
+  { ...atlas, newTheme: true }, { ...foundry, newTheme: true }, { ...folio, newTheme: true },
+];
 export const DEFAULT_DESIGN = DESIGNS[0]!;

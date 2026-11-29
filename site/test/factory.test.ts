@@ -100,9 +100,9 @@ function countOf(haystack: string, needle: string): number {
 
 /* ══ the registry ════════════════════════════════════════════════════════ */
 
-describe("the registry gains a sixth design and loses nothing", () => {
-  test("factory is LAST, so the default design does not move", () => {
-    expect(DESIGNS.map((d) => d.id)).toEqual([
+describe("Factory remains in the original registry order", () => {
+  test("the original six designs retain their order and Ledger stays default", () => {
+    expect(DESIGNS.slice(0, 6).map((d) => d.id)).toEqual([
       "ledger",
       "console",
       "chain",
@@ -110,7 +110,6 @@ describe("the registry gains a sixth design and loses nothing", () => {
       "bulletin",
       "factory",
     ]);
-    expect(DESIGNS[DESIGNS.length - 1]!.id).toBe("factory");
     expect(DESIGNS[0]!.id).toBe("ledger");
   });
 
@@ -123,9 +122,9 @@ describe("the registry gains a sixth design and loses nothing", () => {
     expect(CSS.length).toBeGreaterThan(1000);
   });
 
-  test("the switcher on a Factory page lists every design in registry order", () => {
+  test("the picker on a Factory page lists every design, grouped with new designs first", () => {
     const ids = attrOfEach(switcherFor(factory, ""), "a[data-design]", "data-design");
-    expect(ids).toEqual(DESIGNS.map((d) => d.id));
+    expect(ids).toEqual([...DESIGNS.filter((d) => d.newTheme), ...DESIGNS.filter((d) => !d.newTheme)].map((d) => d.id));
   });
 });
 
@@ -550,15 +549,13 @@ describe("every page is inside its own tree, and says which copy is canonical", 
     for (const [name, html] of PAGES) expect(html, name).not.toContain("Source+Serif");
   });
 
-  test("the switcher is in the colophon, in document flow", () => {
+  test("the shared theme picker is placed after the colophon", () => {
     const withSwitcher = factory.renderHome(RECORDS, {
       ...ctxFor("factory"),
-      switcher: '<nav class="design-switcher">SW</nav>',
+      switcher: '<details id="site-theme-picker"><summary>Theme</summary></details>',
     });
     const foot = withSwitcher.indexOf("<footer");
-    expect(withSwitcher.indexOf("design-switcher")).toBeGreaterThan(foot);
-    expect(CSS).toContain(":root .design-switcher {\n  position: static;");
-    expect(CSS).not.toMatch(/\.design-switcher\s*\{[^}]*position:\s*fixed/);
+    expect(withSwitcher.indexOf("site-theme-picker")).toBeGreaterThan(foot);
   });
 });
 

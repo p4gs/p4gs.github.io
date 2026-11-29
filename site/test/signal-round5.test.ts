@@ -210,32 +210,14 @@ describe("R5-D3: one fact, one statement, one treatment", () => {
   });
 });
 
-describe("R5-D1: the switcher's tap affordance stands down when it is in flow", () => {
-  /**
-   * Signal's stylesheet takes the trial switcher out of position:fixed, so
-   * there is nothing to collapse and nothing a first tap should swallow. The
-   * script guards on the LIVE element's own position rather than on a media
-   * query, which is what keeps the two files from drifting apart — and it is a
-   * string in a template literal, so only a test can notice it going missing.
-   */
-  // The affordance is only emitted where the switcher itself is — the build
-  // passes the harness's markup in, and a page without it has nothing to arm.
-  const html = signal.renderHome([], {
-    ...ctx,
-    switcher: `<nav class="design-switcher" aria-label="Design variant"></nav>`,
-  });
-
-  test("the script asks the element what its position is before arming", () => {
-    expect(html).toContain(`getComputedStyle(nav).position!=="fixed"`);
-    // The affordance itself is still there for any design state that floats it.
-    expect(html).toContain(`nav.classList.add("is-open")`);
-  });
-
-  test("the stylesheet is the thing that places it, and it places it in flow", () => {
-    expect(signal.css).toContain(".design-switcher {\n  position: static;");
-    // The shared 44px tap floor is not among the things overridden: the
-    // in-flow rule sets padding only, never min-block-size.
-    expect(signal.css).not.toMatch(/\.design-switcher a[^{]*\{[^}]*min-block-size:\s*0/);
+describe("Signal uses the shared picker without a theme-specific tap override", () => {
+  test("the provided picker is rendered and untouched by Signal's scripts", () => {
+    const html = signal.renderHome([], {
+      ...ctx,
+      switcher: '<details id="site-theme-picker"><summary>Theme</summary></details>',
+    });
+    expect(html).toContain('<details id="site-theme-picker"><summary>Theme</summary></details>');
+    expect(html).not.toContain('nav.classList.add("is-open")');
   });
 });
 
