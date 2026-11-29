@@ -35,8 +35,8 @@ export interface SharedTokens {
   pass: string;
   fail: string;
   warn: string;
-  /** A repeating-linear-gradient for the "nobody could answer this" state. */
-  hatch: string;
+  /** A solid neutral fill for the "nobody could answer this" state. */
+  unverifiedFill: string;
   mono: string;
   display: string;
   /** Corner radius, e.g. "0" or "12px". */
@@ -60,7 +60,7 @@ export function sharedComponentCss(t: SharedTokens): string {
   --hp-pass: ${t.pass};
   --hp-fail: ${t.fail};
   --hp-warn: ${t.warn};
-  --hp-hatch: ${t.hatch};
+  --hp-unverified-fill: ${t.unverifiedFill};
   --hp-mono: ${t.mono};
   --hp-display: ${t.display};
   --hp-radius: ${t.radius};
@@ -214,7 +214,7 @@ body { padding-block-end: var(--switcher-clearance, 132px); }
 .hp-card-facts {
   display: flex; flex-wrap: wrap; gap: 4px 12px;
   font-family: var(--hp-mono); font-size: var(--hp-s--2); color: var(--hp-dim);
-  border-block-start: 1px dashed var(--hp-line); padding-block-start: 8px;
+  border-block-start: 1px solid var(--hp-line); padding-block-start: 8px;
 }
 .hp-fact-date { margin-inline-start: auto; }
 .hp-card-note {
@@ -224,7 +224,7 @@ body { padding-block-end: var(--switcher-clearance, 132px); }
 }
 .hp-waiting {
   padding: clamp(16px, 3vw, 24px); background: var(--hp-surface);
-  border: 2px dashed var(--hp-line-strong); border-radius: var(--hp-radius);
+  border: 2px solid var(--hp-line-strong); border-radius: var(--hp-radius);
   display: flex; flex-direction: column; gap: 12px; align-items: flex-start;
 }
 .hp-waiting-copy { margin: 0; font-size: var(--hp-s--1); color: var(--hp-dim); line-height: 1.55; max-inline-size: 62ch; }
@@ -252,7 +252,7 @@ body { padding-block-end: var(--switcher-clearance, 132px); }
 .tx-q-groups { font-family: var(--hp-mono); white-space: nowrap; }
 
 .hp-unans-track { display: block; block-size: 8px; background: var(--hp-line); }
-.hp-unans-fill { display: block; block-size: 100%; background: var(--hp-hatch); }
+.hp-unans-fill { display: block; block-size: 100%; background: var(--hp-unverified-fill); }
 .hp-unans-count {
   font-family: var(--hp-mono); font-size: var(--hp-s--2); color: var(--hp-dim);
   font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -302,7 +302,7 @@ body { padding-block-end: var(--switcher-clearance, 132px); }
 }
 .tx-sourcing { font-size: var(--hp-s--1); color: var(--hp-dim); }
 .tx-defs { font-size: var(--hp-s-0); color: var(--hp-dim); line-height: 1.6; }
-.tx-class-posture { border-inline-start-color: var(--hp-muted); border-inline-start-style: dashed; }
+.tx-class-posture { border-inline-start-color: var(--hp-muted); border-inline-start-style: solid; }
 
 /* ── exposure panel ────────────────────────────────────────────────────── */
 .exposure {
@@ -318,7 +318,7 @@ body { padding-block-end: var(--switcher-clearance, 132px); }
 .ex-none-found { border-inline-start-color: var(--hp-fail); }
 .ex-partial { border-inline-start-color: var(--hp-warn); }
 .ex-evidenced { border-inline-start-color: var(--hp-pass); }
-.ex-not-observed { border-inline-start-color: var(--hp-muted); border-inline-start-style: dashed; }
+.ex-not-observed { border-inline-start-color: var(--hp-muted); border-inline-start-style: solid; }
 .ex-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
 .ex-name {
   font-weight: 600; font-size: var(--hp-s-0); color: var(--hp-ink); text-decoration: none;

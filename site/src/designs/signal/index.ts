@@ -43,7 +43,7 @@ const SHARED = sharedComponentCss({
   pass: "var(--pass)",
   fail: "var(--fail)",
   warn: "var(--degraded)",
-  hatch: "repeating-linear-gradient(45deg, #7A736A 0 2px, #EFEDE8 2px 4px)",
+  unverifiedFill: "#7a736a",
   mono: "var(--mono)",
   display: "var(--display)",
   radius: "12px",

@@ -109,7 +109,7 @@ export const atlas: Design = {
   css: sharedComponentCss({
     surface: "var(--field)", ground: "var(--paper)", ink: "var(--ink)", dim: "var(--dim)",
     muted: "var(--dim)", line: "var(--hair)", lineStrong: "var(--route)", accent: "var(--link)",
-    pass: "#235a44", fail: "#994035", warn: "#80551d", hatch: "repeating-linear-gradient(45deg,#d0d7c9 0 2px,#f9f7ef 2px 5px)",
+    pass: "#235a44", fail: "#994035", warn: "#80551d", unverifiedFill: "#829887",
     mono: "ui-monospace,monospace", display: "Alegreya,Georgia,serif", radius: "12px", cardShadow: "none",
   }) + CSS,
   renderHome, renderDirectory, renderRepoDetail, renderMethodology,

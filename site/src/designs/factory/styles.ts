@@ -40,7 +40,8 @@ export const CSS = `
   --fy-dark-body: rgba(255, 255, 255, 0.78);
   --fy-dark-quiet: rgba(255, 255, 255, 0.56);
   --fy-dark-axis: #303030;
-  --fy-dark-bar: rgba(255, 255, 255, 0.44);
+  --fy-dark-bar: #656565;
+  --fy-dark-bar-local: #cfcfcf;
   --fy-dark-rule: rgba(255, 255, 255, 0.14);
 
   /* the two blues, and they do not trade places */
@@ -56,7 +57,7 @@ export const CSS = `
      hues — pass is the reference's own green pair. */
   --fy-tint-pass: #edf8f1;      --fy-edge-pass: #9fddb1;
   --fy-tint-warn: #fdf4e6;      --fy-edge-warn: #e2bd7e;
-  --fy-dash: #a1a1a1;
+  --fy-quiet-edge: #a1a1a1;
 
   /* SSCSB's verdicts. Not the diagram accent, not the link blue, and not the
      reference's red — a hue that means "fail" here may not also mean
@@ -65,13 +66,7 @@ export const CSS = `
   --fy-fail: #c0362c;
   --fy-warn: #a35b00;
   --fy-na: #6b6b6b;
-  /* NOTHING IS HATCHED. The hatch survived D2 as a legend swatch — and by then
-     it was a legend for itself: the token was applied by exactly one rule,
-     the swatch, because the pass bar had stopped drawing the unanswered set
-     inside its track. A reader who learned "hatched = no answer" then scanned
-     six full-green bars for hatching and concluded nothing was unanswered. The
-     token stays only so the shared bridge resolves; it paints nothing. */
-  --fy-hatch: none;
+  --fy-unverified-fill: #898989;
 
   --fy-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --fy-body: var(--fy-display);
@@ -369,7 +364,7 @@ code { font-family: var(--fy-mono); font-size: 0.92em; }
    about where an answer could come from has no business borrowing the colour
    that means emphasis on a diagram three sections up. */
 .fy-bar { fill: var(--fy-dark-bar); }
-.fy-bar-local { fill: url(#fy-chart-hatch); }
+.fy-bar-local { fill: var(--fy-dark-bar-local); }
 .fy-chart-key {
   display: flex; flex-wrap: wrap; gap: 4px 20px; margin-block-start: 20px;
   font-size: 14px; line-height: 21px; color: var(--fy-dark-quiet);
@@ -379,11 +374,7 @@ code { font-family: var(--fy-mono); font-size: 0.92em; }
   margin-inline-end: 8px; vertical-align: -1px;
 }
 .fy-chart-swatch[data-fill="outside"] { background: var(--fy-dark-bar); }
-.fy-chart-swatch[data-fill="local"] {
-  background-color: rgba(255, 255, 255, 0.18);
-  background-image: repeating-linear-gradient(45deg,
-    rgba(255, 255, 255, 0.42) 0 3px, rgba(255, 255, 255, 0) 3px 7px);
-}
+.fy-chart-swatch[data-fill="local"] { background: var(--fy-dark-bar-local); }
 
 /* the traced figures */
 .fy-trace-grid {
@@ -442,10 +433,6 @@ code { font-family: var(--fy-mono); font-size: 0.92em; }
   color: var(--fy-dark-quiet); font-size: 12px; font-family: var(--fy-mono);
   letter-spacing: 0.06em; line-height: 1;
 }
-/* THE WEAKEST NODE IS HOLLOW AND DASHED — D7 specified both; only the hollow
-   half landed, so the one node the figure sets apart was set apart by half a
-   treatment. */
-.fy-figure .fy-speed-node.fy-node-hollow { stroke-dasharray: 3 3; }
 /* T12 · A GRID, so the six items form columns. Wrapped as a flex row its two
    rows started at 768 / 911 / 1039 and 768 / 946 / 1090 — six items in two rows
    and five different left edges. */
@@ -634,7 +621,7 @@ main [id] { scroll-margin-top: 88px; }
 /* The local lane's one extra card wears the same dashed weaker treatment the
    +local badge and the local lane chip wear, everywhere on this site. */
 .fy-ov-panel[data-ov-panel="local"] {
-  background: var(--fy-ground); border: 1px dashed var(--fy-na); grid-column: 1 / -1;
+  background: var(--fy-ground); border: 1px solid var(--fy-na); grid-column: 1 / -1;
 }
 .fy-ov-panel[data-ov-panel="none"] { background: 0 0; border: 1px solid var(--fy-hair); }
 .fy-ov-panel h4 { font-size: 17px; font-weight: 500; color: var(--fy-ink); }
@@ -704,11 +691,11 @@ main [id] { scroll-margin-top: 88px; }
 .fy-stack { position: relative; margin-block-start: 12px; }
 .fy-stack::before {
   content: ""; position: absolute; inset-block: 6px -6px; inset-inline: 6px -6px;
-  border: 1px dashed var(--fy-dash); border-radius: 8px; background: var(--fy-ground);
+  border: 1px solid var(--fy-quiet-edge); border-radius: 8px; background: var(--fy-ground);
 }
 .fy-stack > * { position: relative; }
 .fy-repeat {
-  border: 1px dashed var(--fy-dash); border-radius: 8px;
+  border: 1px solid var(--fy-quiet-edge); border-radius: 8px;
   background: var(--fy-ground); padding: 12px;
 }
 /* The class-C group is the one place violet appears inside a region, and it is
@@ -771,7 +758,7 @@ main [id] { scroll-margin-top: 88px; }
 }
 .fy-node[data-verdict="fail"] { border-color: var(--fy-fail); }
 .fy-node[data-verdict="fail"] .fy-node-verdict { color: var(--fy-fail); }
-.fy-node[data-verdict="gap"] { border-color: var(--fy-edge-warn); border-style: dashed; }
+.fy-node[data-verdict="gap"] { border-color: var(--fy-edge-warn); border-style: solid; }
 .fy-node[data-verdict="gap"] .fy-node-verdict {
   color: var(--fy-warn); background: var(--fy-tint-warn); border-color: var(--fy-edge-warn);
 }
@@ -780,10 +767,10 @@ main [id] { scroll-margin-top: 88px; }
    telling them apart was the word. no answer is dashed with a STRUCK icon —
    the check did not happen — and info loses its pill entirely, because it is
    not a verdict at all and a pill is what a verdict looks like here. */
-.fy-node[data-verdict="unverified"] { border-style: dashed; border-color: var(--fy-na); }
+.fy-node[data-verdict="unverified"] { border-style: solid; border-color: var(--fy-na); }
 .fy-node[data-verdict="unverified"] .fy-node-icon { opacity: 0.55; }
 .fy-node[data-verdict="unverified"] .fy-node-label { text-decoration: line-through; text-decoration-color: var(--fy-na); }
-.fy-node[data-verdict="unverified"] .fy-node-verdict { color: var(--fy-na); border-style: dashed; }
+.fy-node[data-verdict="unverified"] .fy-node-verdict { color: var(--fy-na); border-style: solid; }
 .fy-node[data-verdict="info"] { border-color: var(--fy-line); }
 .fy-node[data-verdict="info"] .fy-node-verdict { color: var(--fy-muted); border: 0; padding: 0; }
 /* THE FIFTH STATE, AND IT IS NOT A VERDICT. The record holds no row for this
@@ -791,20 +778,20 @@ main [id] { scroll-margin-top: 88px; }
    "not a thing that was scored", a muted id, and the words. Ten of the 54 were
    rendering as a bare chip with no badge beside siblings that all carried one,
    which reads as data that failed to render. */
-.fy-node[data-verdict="absent"] { border-style: dotted; border-color: var(--fy-line); }
+.fy-node[data-verdict="absent"] { border-style: solid; border-color: var(--fy-line); }
 .fy-node[data-verdict="absent"] .fy-node-icon { opacity: 0.45; }
 .fy-node[data-verdict="absent"] .fy-node-label { color: var(--fy-muted); }
 .fy-node[data-verdict="absent"] .fy-node-verdict {
-  color: var(--fy-muted); border-style: dotted; border-color: var(--fy-line);
+  color: var(--fy-muted); border-style: solid; border-color: var(--fy-line);
 }
 /* THE LOCAL LANE, AT THE ROW. A green PASS here is the repository's owner
    asserting his own posture on his own laptop; the one beside it may be
    something an independent scan observed, and there was no way on the page to
    tell which. Dashed and named, the same treatment the header badge wears. */
-.fy-node[data-lane="local"] { border-style: dashed; }
+.fy-node[data-lane="local"] { border-style: solid; }
 .fy-node-lane {
   font-family: var(--fy-mono); font-size: 11px; letter-spacing: 0.04em; flex: 0 0 auto;
-  border: 1px dashed var(--fy-na); border-radius: 999px; padding: 0 7px; line-height: 18px;
+  border: 1px solid var(--fy-na); border-radius: 999px; padding: 0 7px; line-height: 18px;
   color: var(--fy-na); margin-inline-start: 6px;
 }
 
@@ -908,7 +895,7 @@ main [id] { scroll-margin-top: 88px; }
 .fy-connector svg { inline-size: 100%; block-size: 100%; overflow: visible; }
 /* 0.75 is the brief's measured connector-base opacity; it shipped at 0.55
    for no recorded reason and the resting ring read fainter than the reference's. */
-.fy-edge-base { stroke: var(--fy-accent); stroke-width: 1px; stroke-dasharray: 2 4; fill: none; opacity: 0.75; }
+.fy-edge-base { stroke: var(--fy-accent); stroke-width: 1px; fill: none; opacity: 0.75; }
 .fy-edge-highlight { stroke: var(--fy-accent); stroke-width: 1.5px; fill: none; opacity: 0; }
 /* The packet rides the connector's OWN arc, so an active edge differs from a
    resting one in colour and opacity and in nothing else. */
@@ -1008,7 +995,7 @@ main [id] { scroll-margin-top: 88px; }
    figure are dotted; the stage was the one off-grammar stroke in a diagram that
    otherwise matches the reference frame. */
 .fy-flow {
-  margin-block-start: 28px; border: 1px dotted var(--fy-edge-grey); border-radius: 8px;
+  margin-block-start: 28px; border: 1px solid var(--fy-edge-grey); border-radius: 8px;
   padding: 20px 24px 24px;
   background-image: radial-gradient(rgba(0, 0, 0, 0.08) 0.7px, rgba(0, 0, 0, 0) 0.9px);
   background-size: 6px 6px;
@@ -1066,7 +1053,7 @@ main [id] { scroll-margin-top: 88px; }
    the columns they divide, and lifted to start beside the heads. */
 .fy-flow-band:not([data-flow-band="out"])::after {
   content: ""; position: absolute; inset-block: -36px 0; inset-inline-end: 0;
-  border-inline-start: 1px dotted rgba(0, 0, 0, 0.16);
+  border-inline-start: 1px solid rgba(0, 0, 0, 0.16);
 }
 .fy-flow-col { grid-column: 1; display: grid; gap: 12px; align-content: start; }
 .fy-flow-wire { grid-column: 2; position: relative; }
@@ -1096,7 +1083,7 @@ main [id] { scroll-margin-top: 88px; }
 .fy-flowcard-line { font-size: 14px; line-height: 20px; color: var(--fy-quiet); }
 .fy-panel-port {
   overflow-x: auto; -webkit-overflow-scrolling: touch;
-  border: 1px dotted var(--fy-dash); border-radius: 8px; padding: 20px;
+  border: 1px solid var(--fy-quiet-edge); border-radius: 8px; padding: 20px;
 }
 .fy-panel-port:focus-visible { outline: 2px solid var(--fy-ring); outline-offset: 3px; }
 .fy-panel-note { font-size: 14px; line-height: 21px; color: var(--fy-muted); margin-block-end: 16px; }
@@ -1114,7 +1101,7 @@ main [id] { scroll-margin-top: 88px; }
    absence of one, and a dotted border is how this page says "not a thing that
    was scored" everywhere else. */
 .fy-refcard[data-reference-type="meta"] {
-  --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: dotted;
+  --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: solid;
 }
 .fy-refcard:hover, .fy-refcard:focus-visible, .fy-refcard[aria-expanded="true"] {
   border-color: color-mix(in srgb, var(--fy-ref-edge) 72%, var(--fy-ref-ink));
@@ -1137,10 +1124,10 @@ main [id] { scroll-margin-top: 88px; }
 .fy-legend-dot[data-reference-type="observed"] { --fy-ref-bg: #a4cdfb; --fy-ref-edge: var(--fy-edge-blue); }
 .fy-legend-dot[data-reference-type="artifact"] { --fy-ref-bg: var(--fy-surface); --fy-ref-edge: #9a9a9a; }
 .fy-legend-dot[data-reference-type="local"] { --fy-ref-bg: #c9b1f6; --fy-ref-edge: var(--fy-edge-violet); }
-.fy-legend-dot[data-reference-type="meta"] { --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: dotted; }
+.fy-legend-dot[data-reference-type="meta"] { --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: solid; }
 .fy-legend-frame {
   inline-size: 12px; block-size: 12px; border-radius: 2px; display: inline-block;
-  margin-inline-end: 8px; vertical-align: -2px; border: 1px dotted var(--fy-dash);
+  margin-inline-end: 8px; vertical-align: -2px; border: 1px solid var(--fy-quiet-edge);
 }
 
 /* ══ the scrollable table wrap ═══════════════════════════════════════════ */
@@ -1224,7 +1211,7 @@ export const PAGES_CSS = `
 :root .fy-hit-pill::before {
   content: ""; position: absolute; inset-inline: 0; inset-block-start: 50%;
   block-size: 18px; transform: translateY(-50%);
-  border: 1px dashed currentcolor; border-radius: 999px;
+  border: 1px solid currentcolor; border-radius: 999px;
 }
 
 /* ══ directory ═══════════════════════════════════════════════════════════ */
@@ -1315,7 +1302,7 @@ export const PAGES_CSS = `
   display: inline-block; white-space: nowrap;
 }
 .fy-cov-over { color: var(--fy-pass); }
-.fy-cov-under { color: var(--fy-warn); border-style: dashed; }
+.fy-cov-under { color: var(--fy-warn); border-style: solid; }
 .fy-cov-note {
   display: block; margin-block-start: 10px; font-size: 14px; line-height: 21px;
   color: var(--fy-text); max-inline-size: 64ch;
@@ -1366,7 +1353,7 @@ export const PAGES_CSS = `
 }
 .fy-lane-auth { border-color: var(--fy-pass); color: var(--fy-pass); }
 .fy-lane-unsigned { border-color: var(--fy-warn); color: var(--fy-warn); }
-.fy-lane-local { border-style: dashed; border-color: var(--fy-na); color: var(--fy-na); }
+.fy-lane-local { border-style: solid; border-color: var(--fy-na); color: var(--fy-na); }
 .fy-lane-ext { border-color: var(--fy-line); color: var(--fy-muted); }
 .fy-lane-overlay { color: var(--fy-na); margin-inline-start: 6px; }
 /* The four lane chips explained ON THE PAGE. The sentence that says the local
@@ -1536,14 +1523,14 @@ export const PAGES_CSS = `
 .fy-oc-fail { color: var(--fy-fail); }
 .fy-oc-gap {
   color: var(--fy-warn); background: var(--fy-tint-warn);
-  border-color: var(--fy-edge-warn); border-style: dashed;
+  border-color: var(--fy-edge-warn); border-style: solid;
 }
 /* Measured 14 units of grey apart, differing on one channel plus the word.
    no answer keeps a pill and goes dashed; info loses the pill, because it
    is not a verdict and a pill is what a verdict looks like on this page. */
-.fy-oc-unverified { color: var(--fy-na); border-style: dashed; }
+.fy-oc-unverified { color: var(--fy-na); border-style: solid; }
 .fy-oc-info { color: var(--fy-muted); border: 0; padding: 0; text-transform: none; letter-spacing: 0; }
-.fy-oc-absent { color: var(--fy-muted); border-style: dotted; border-color: var(--fy-line); }
+.fy-oc-absent { color: var(--fy-muted); border-style: solid; border-color: var(--fy-line); }
 .fy-row-absent { opacity: 0.62; }
 /* THE KEY DRAWS WHAT THE PAGE DRAWS. Six states, six real pills — a green one,
    a red one, an amber dashed one, a grey dashed one, plain text, and a dotted
@@ -1554,7 +1541,7 @@ export const PAGES_CSS = `
 .fy-vkey { display: inline-flex; align-items: center; }
 /* A row whose verdict came only from a maintainer's own machine says so, and
    the word is a link to the panel that says what that signature proves. */
-.fy-table tr[data-lane="local"] td[data-label="Verdict"] .fy-outcome { border-style: dashed; }
+.fy-table tr[data-lane="local"] td[data-label="Verdict"] .fy-outcome { border-style: solid; }
 /* A link, and therefore a target: measured at 390 it was 51.2 x 32, because the
    card restack blockifies it out of the WCAG 2.5.8 inline exception. */
 .fy-row-lane {
@@ -1791,7 +1778,7 @@ export const RESPONSIVE_CSS = `
   /* The dotted run, aligned with the step-number gutter inside the cards. */
   .fy-connector::before {
     content: ""; position: absolute; inset-block: 0; inset-inline-start: 31px;
-    border-inline-start: 1px dotted var(--fy-accent); opacity: 0.75;
+    border-inline-start: 1px solid var(--fy-accent); opacity: 0.75;
   }
   .fy-connector[data-edge-state="running"]::before {
     border-inline-start-style: solid; opacity: 1;
@@ -1846,7 +1833,7 @@ export const RESPONSIVE_CSS = `
   }
   .fy-connector[data-loop-edge="rescan"]::before {
     content: ""; position: absolute; inset-block: 0; inset-inline: 0 auto;
-    inline-size: 14px; border: 1px dotted var(--fy-accent); border-inline-end: 0;
+    inline-size: 14px; border: 1px solid var(--fy-accent); border-inline-end: 0;
     border-start-start-radius: 7px; border-end-start-radius: 7px; opacity: 0.75;
   }
   .fy-connector[data-loop-edge="rescan"]::after {
@@ -2057,8 +2044,7 @@ export const OVERRIDES = `
   --hp-pass: #57c98a;
   --hp-fail: #ff9a8f;
   --hp-warn: #e0a33a;
-  --hp-hatch: repeating-linear-gradient(135deg,
-    rgba(255, 255, 255, 0.32) 0 3px, rgba(255, 255, 255, 0) 3px 7px);
+  --hp-unverified-fill: #777;
 }
 .fy-dark a { color: #6fb0ff; }
 .fy-dark .fy-method-section > h2,

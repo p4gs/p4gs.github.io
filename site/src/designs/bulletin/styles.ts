@@ -46,14 +46,14 @@ export const CSS = `/* Bulletin — Swiss/brutalist broadsheet (single light the
      and read as a second colour — brown — which is exactly what the line above
      forbids. This is the accent darkened toward the ink, same hue family. */
   --rust: #8F200C;
-  --hatch: repeating-linear-gradient(45deg, #141210 0 2px, #EFEBE3 2px 5px);
+  --unverified-fill: #aaa397;
   /* FAIL CANNOT BE HUE ALONE. The third state earns a pattern precisely so it
      survives greyscale, print and a protanope; fail did not, so a phase bar
      showed two solid dark segments under one percentage with no way to tell
      which part failed — on the one page whose honesty rule leans on red. The
      counter-diagonal makes the three states read pass = solid, fail = "/",
      unverified = "\\" before colour is considered at all. */
-  --hatch-fail: repeating-linear-gradient(-45deg, #C02A12 0 2px, #EFEBE3 2px 5px);
+  --failed-fill: #b83b29;
 
   --display: "Anton", "Haettenschweiler", "Arial Narrow Bold", Impact, "Franklin Gothic Bold", sans-serif;
   --sans: "Source Sans 3", "Source Sans Pro", Seravek, "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -364,7 +364,7 @@ main {
 .gr-ink { color: var(--ink); }
 .gr-rust { color: var(--rust); }
 .gr-hot { color: var(--hot); background: var(--hot-wash); }
-.gr-quiet { color: var(--ink-3); border-style: dashed; }
+.gr-quiet { color: var(--ink-3); border-style: solid; }
 .prov-tag {
   display: inline-flex; align-items: center; font-family: var(--mono);
   font-size: var(--t--3); text-transform: uppercase; letter-spacing: 0.1em;
@@ -393,8 +393,8 @@ main {
 }
 .seg { display: block; block-size: 100%; }
 .seg-pass { background: var(--ink); }
-.seg-fail { background: var(--hatch-fail); }
-.seg-unv { background: var(--hatch); }
+.seg-fail { background: var(--failed-fill); }
+.seg-unv { background: var(--unverified-fill); }
 .pr-pct, .cp-pct {
   font-family: var(--mono); font-size: var(--t--3); font-variant-numeric: tabular-nums;
   text-align: end; color: var(--ink-2); white-space: nowrap;
@@ -408,7 +408,7 @@ main {
 .pr-bar-none, .cp-bar-none {
   border: none; background: none; overflow: visible;
   block-size: auto; align-items: center;
-  border-block-end: 1px dashed var(--hair);
+  border-block-end: 1px solid var(--hair);
 }
 .bar-empty { font-family: var(--mono); font-size: var(--t--3); color: var(--ink-3); }
 
@@ -501,7 +501,7 @@ input[type="search"]::-webkit-search-results-button {
    broke. The strip below is the same dashed "waiting" box the front page uses
    for a state with nothing in it, and it carries the way out. */
 .dir-empty {
-  border: 2px dashed var(--rule); padding: var(--sp-5);
+  border: 2px solid var(--rule); padding: var(--sp-5);
   margin-block: var(--sp-4); color: var(--ink-2);
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4);
 }
@@ -613,7 +613,7 @@ table.method-table code, .tx-class-controls code, .ex-detail code,
   font-size: var(--t--3); white-space: nowrap; padding: 2px 6px;
   border: 2px solid var(--ink); color: var(--ink); background: transparent;
 }
-.cov-mark-under { border-style: dashed; border-color: var(--hot); color: var(--hot); }
+.cov-mark-under { border-style: solid; border-color: var(--hot); color: var(--hot); }
 /* Under the 84px numeral it takes a line of its own: the figure is the thing a
    reader remembers, and the verdict rides directly under it. */
 /* 56ch, not 46: at 46 the note ran "How coverage is / scored →" and left the
@@ -642,13 +642,13 @@ table.method-table code, .tx-class-controls code, .ex-detail code,
 }
 /* Filled: the repository's own CI proved it. */
 .lane-auth { background: var(--ink); color: var(--paper-2); }
-.lane-unsigned { border-color: var(--hot); color: var(--hot); border-style: dashed; }
+.lane-unsigned { border-color: var(--hot); color: var(--hot); border-style: solid; }
 /* Deliberately the quietest stamp on the page. Attributable, and weaker than
    the action lane — the styling may never read as equal to it. */
-.lane-local { border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }
+.lane-local { border-style: solid; border-color: var(--ink-3); color: var(--ink-2); }
 .lane-ext { border-color: var(--hair); color: var(--ink-2); }
 .lane-local-overlay {
-  margin-inline-start: var(--sp-2); border-style: dashed; border-color: var(--ink-3);
+  margin-inline-start: var(--sp-2); border-style: solid; border-color: var(--ink-3);
   color: var(--ink-2); font-size: var(--t--3);
 }
 
@@ -664,7 +664,7 @@ table.method-table code, .tx-class-controls code, .ex-detail code,
   background: var(--rust); padding: 1px 6px; margin-inline-end: var(--sp-2);
 }
 .cov-note code { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
-.cov-caveat { border-inline-start-style: dashed; }
+.cov-caveat { border-inline-start-style: solid; }
 /* The hot rule is for a CONTRADICTION — verified sources that disagree. It was
    firing on every row's provenance notes, which spent the accent on the normal
    state of a page with no failures on it. */
@@ -735,8 +735,8 @@ table.method-table code, .tx-class-controls code, .ex-detail code,
 .key-phases code { color: var(--ink); font-weight: 600; }
 .key-swatch { inline-size: 26px; block-size: 10px; display: inline-block; border: 1px solid var(--rule); }
 .key-pass { background: var(--ink); }
-.key-fail { background: var(--hatch-fail); }
-.key-unv { background: var(--hatch); }
+.key-fail { background: var(--failed-fill); }
+.key-unv { background: var(--unverified-fill); }
 
 /* ---------- repo sheet ---------- */
 .crumbs { padding-block: var(--sp-5) 0; font-family: var(--mono); font-size: var(--t--2); }
@@ -764,7 +764,7 @@ table.method-table code, .tx-class-controls code, .ex-detail code,
 }
 .repo-meta .meta-stale span {
   font-family: var(--mono); font-size: var(--t--3); text-transform: uppercase;
-  letter-spacing: 0.08em; border: 1px dashed currentColor; padding: 1px 5px;
+  letter-spacing: 0.08em; border: 1px solid currentColor; padding: 1px 5px;
 }
 .repo-meta .meta-stale:hover { color: var(--hot); }
 .repo-lane { margin-block-start: var(--sp-3); }
@@ -813,7 +813,7 @@ table.method-table code, .tx-class-controls code, .ex-detail code,
 .nudge-coverage { border-inline-start-width: 8px; border-inline-start-color: var(--rust); }
 .nudge-verified { border-inline-start-width: 8px; border-inline-start-color: var(--ink); }
 .nudge-unsigned { border-inline-start-width: 8px; border-inline-start-color: var(--hot); }
-.nudge-local { border-style: dashed; }
+.nudge-local { border-style: solid; }
 .panel-conflict { border-inline-start-width: 8px; border-inline-start-color: var(--hot); }
 
 /* A copy-me command wraps rather than clips, at every width: the continuations
@@ -929,7 +929,7 @@ table.controls tbody tr.ph-head:first-child td { border-block-start: none; }
 }
 /* A phase the taxonomy names and this record has nothing for. Printed, because
    the hero band prints its bar; quiet, because there is nothing under it. */
-tr.ph-empty td { color: var(--ink-3); border-block-end: 1px dashed var(--hair); }
+tr.ph-empty td { color: var(--ink-3); border-block-end: 1px solid var(--hair); }
 
 /* Jump-to-phase strip + the out-of-scope fold. The checkbox is a real input,
    placed before the bar so the fold is a sibling selector rather than script:
@@ -1006,7 +1006,7 @@ tr.oc-unverified .oc-chip {
 }
 tr.oc-unverified .oc-chip::before {
   content: ""; position: absolute; inset: 0 auto 0 0; inline-size: 16px;
-  background: var(--hatch); border-inline-end: 1px solid var(--ink);
+  background: var(--unverified-fill); border-inline-end: 1px solid var(--ink);
 }
 tr.oc-info .outcome { color: var(--ink-3); }
 tr.out-of-scope td { opacity: 0.55; }
@@ -1023,7 +1023,7 @@ tr.out-of-scope td { opacity: 0.55; }
    accent only where a verdict actually changed inside the scored scope. */
 .raw {
   display: inline-block; font-family: var(--mono); font-size: var(--t--3);
-  color: var(--ink-3); border: 1px dashed var(--hair); padding: 1px 5px;
+  color: var(--ink-3); border: 1px solid var(--hair); padding: 1px 5px;
   margin-inline-start: var(--sp-2);
 }
 .raw-changed { color: var(--rust); border-color: var(--rust); }

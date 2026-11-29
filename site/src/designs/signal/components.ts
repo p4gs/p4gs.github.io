@@ -13,9 +13,9 @@
  *   pass       ● a filled disc            — something is there, and it works
  *   gap        ⊘ a hollow disc, struck    — looked for, not found
  *   fail       ◓ a half-filled disc       — present and not working
- *   unverified ◌ a dashed ring            — nobody answered; never counted
+ *   unverified ◌ an open ring            — nobody answered; never counted
  *
- * The dashed ring is deliberately the emptiest mark on the page. An
+ * The open ring is deliberately the emptiest mark on the page. An
  * unperformed check is a third state, not a quiet failure, and it must not
  * look like one.
  */
@@ -65,15 +65,10 @@ export function mark(state: MarkState, size = 16): string {
     case "gap":
       return `<svg class="mk mk-gap" ${box}><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M4 12L12 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>`;
     case "info":
-      // A SOLID ring with a dot, against unverified's DASHED ring. Round 3 drew
-      // this one as a finely dotted ring ("1 3"), which at 13-18px in the same
-      // muted ink as the dashed ring is the same object to peripheral vision —
-      // and the two mean opposite things ("not scored, by design" against
-      // "nobody could answer"). Ring STYLE now carries the distinction, which
-      // survives a 13px cell and a greyscale print.
+      // The center dot distinguishes informational from the open unverified ring.
       return `<svg class="mk mk-info" ${box}><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="8" cy="8" r="1.9" fill="currentColor"></circle></svg>`;
     default:
-      return `<svg class="mk mk-unverified" ${box}><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2.6 2.6"></circle></svg>`;
+      return `<svg class="mk mk-unverified" ${box}><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle></svg>`;
   }
 }
 

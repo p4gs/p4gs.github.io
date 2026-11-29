@@ -642,15 +642,6 @@ export function barChart(): string {
       <svg class="fy-plot" viewBox="0 0 ${width} 320" preserveAspectRatio="none" role="img"
         aria-label="How many of the 54 checks defend each of the nine attack groups, and how many of those only a maintainer's own machine can answer">
         <title>Checks that defend each attack group, split by where an answer could come from</title>
-        <!-- A 3-of-7 duty cycle at 42% white averages the 0.18 the second fill
-             wants, and delivers it AS a hatch — so the two segments differ on
-             texture as well as on value, which survives greyscale. -->
-        <defs>
-          <pattern id="fy-chart-hatch" width="7" height="7" patternUnits="userSpaceOnUse"
-            patternTransform="rotate(45)">
-            <path d="M0 0V7" stroke="rgba(255, 255, 255, 0.42)" stroke-width="3"></path>
-          </pattern>
-        </defs>
         <line class="fy-baseline" x1="${AXIS_X}" y1="${PLOT_TOP - 8}" x2="${AXIS_X}" y2="${PLOT_BOTTOM}"></line>
         <line class="fy-baseline" x1="${AXIS_X}" y1="${PLOT_BOTTOM}" x2="${width - 12}" y2="${PLOT_BOTTOM}"></line>
 ${bars}
@@ -673,7 +664,7 @@ ${ids}
     <p class="fy-beat-body">The groups are drawn from the public catalogues of what has
     actually gone wrong. Every bar is the number of checks mapped to that group, split by
     where an answer could come from. A tall bar is not safety. It is how many questions we
-    know to ask, and where the hatched part is most of a bar, an outside scan leaves most of
+    know to ask, and where the maintainer-only segment is most of a bar, an outside scan leaves most of
     that group&rsquo;s questions open.</p>
     <p class="fy-chart-key">
       <span><span class="fy-chart-swatch" data-fill="outside"></span>answerable from outside</span>

@@ -947,15 +947,13 @@ describe("A5 · the explorer is the reference's flow diagram", () => {
     expect(record).toContain(`${PHASES.length} phase bars`);
   });
 
-  test("the stage is dotted-grid with a dotted working viewport inside it", () => {
-    expect(CSS).toContain("border: 1px dotted var(--fy-edge-grey); border-radius: 8px;");
-    // R1 · the stage was the one off-grammar stroke in the whole figure
-    expect(CSS).not.toContain("border: 1px dashed var(--fy-edge-grey); border-radius: 8px;");
+  test("the stage is dotted-grid with a solid-edged working viewport inside it", () => {
+    expect(CSS).toContain("border: 1px solid var(--fy-edge-grey); border-radius: 8px;");
     expect(CSS).toContain(
       "background-image: radial-gradient(rgba(0, 0, 0, 0.08) 0.7px, rgba(0, 0, 0, 0) 0.9px);",
     );
-    expect(CSS).toContain("border: 1px dotted var(--fy-dash); border-radius: 8px; padding: 20px;");
-    // and it is NOT the solid hairline box the cards used to sit in
+    expect(CSS).toContain("border: 1px solid var(--fy-quiet-edge); border-radius: 8px; padding: 20px;");
+    // The working viewport keeps its own neutral edge token.
     expect(CSS).not.toContain("border: 1px solid var(--fy-hair); border-radius: 8px; padding: 20px;");
   });
 
@@ -987,7 +985,7 @@ describe("A5 · the explorer is the reference's flow diagram", () => {
     expect(CSS).toMatch(/\.fy-flow-band \{[^}]*grid-template-columns: minmax\(0, 1fr\) 56px;/);
   });
 
-  test("the key is above the panel, as dots plus one dotted-square glyph", () => {
+  test("the key is above the panel, as dots plus one outlined square", () => {
     const legendAt = HOME.indexOf('<p class="fy-legend">');
     const flowAt = HOME.indexOf('<div class="fy-flow">');
     expect(legendAt).toBeGreaterThan(-1);
@@ -995,7 +993,7 @@ describe("A5 · the explorer is the reference's flow diagram", () => {
     expect(countOf(HOME, "fy-legend-dot")).toBe(4);
     expect(countOf(HOME, "fy-legend-frame")).toBe(1);
     expect(CSS).toMatch(/\.fy-legend-dot \{[^}]*border-radius: 50%;/);
-    expect(CSS).toContain("border: 1px dotted var(--fy-dash);\n}");
+    expect(CSS).toContain("border: 1px solid var(--fy-quiet-edge);\n}");
     // the four-swatch key is gone
     expect(CSS).not.toContain("fy-legend-swatch");
     expect(HOME).not.toContain("fy-legend-swatch");
@@ -1195,9 +1193,9 @@ describe("A7 + D8 · the lanes diagram says what differs, and emphasises the rig
     expect(local).not.toContain('data-emphasis="true"');
     expect(countOf(fig, 'data-emphasis="true"')).toBe(1);
     expect(CSS).toContain('.fy-ov-group[data-emphasis="true"] { border-color: var(--fy-accent); }');
-    // and the local lane's extra card takes the dashed weaker treatment
+    // and the local lane's extra card takes a neutral solid treatment
     expect(CSS).toContain(
-      '.fy-ov-panel[data-ov-panel="local"] {\n  background: var(--fy-ground); border: 1px dashed var(--fy-na); grid-column: 1 / -1;\n}',
+      '.fy-ov-panel[data-ov-panel="local"] {\n  background: var(--fy-ground); border: 1px solid var(--fy-na); grid-column: 1 / -1;\n}',
     );
   });
 
@@ -1590,12 +1588,8 @@ describe("D2 + A14 · the pass bar's width equals its own number", () => {
       expect(html, `${name}: unanswered segment`).not.toContain("fy-seg-unv");
     }
     expect(CSS).not.toContain(".fy-seg-unv {");
-    // R3 · and nothing is hatched at all now. The swatch was the last rule that
-    // applied `--fy-hatch`, which made it a legend for itself: a reader who
-    // learned "hatched = no answer" scanned six full-green bars for hatching and
-    // concluded nothing was unanswered.
+    // The main score track never draws unanswered checks as passing evidence.
     expect(CSS).not.toContain(".fy-swatch-unv");
-    expect(CSS).toContain("--fy-hatch: none;");
     expect(CSS).not.toContain("repeating-linear-gradient(135deg,\n    rgba(0, 0, 0");
     for (const [name, html] of PAGES) {
       expect(html, `${name}: hatched swatch`).not.toContain("fy-swatch-unv");
@@ -1690,14 +1684,14 @@ describe("D3 · a local-lane verdict reads weaker at the row, not only in the he
     expect(DETAIL).not.toContain('data-lane="local"');
   });
 
-  test("every chip the local lane resolved is dashed and says local", () => {
+  test("every resolved chip uses an edge and says local", () => {
     const chip = HONEST_DETAIL.slice(
       HONEST_DETAIL.indexOf('aria-controls="fy-tip-sheet-commit-signing"') - 400,
       HONEST_DETAIL.indexOf('aria-controls="fy-tip-sheet-commit-signing"') + 1200,
     );
     expect(chip).toContain('data-lane="local"');
     expect(chip).toContain('<span class="fy-node-lane">local</span>');
-    expect(CSS).toContain('.fy-node[data-lane="local"] { border-style: dashed; }');
+    expect(CSS).toContain('.fy-node[data-lane="local"] { border-style: solid; }');
     // and a chip the local lane did NOT resolve carries neither
     expect(countOf(HONEST_DETAIL, 'class="fy-node-lane"')).toBe(LOCAL_TRUST.resolved.length);
   });
@@ -1707,7 +1701,7 @@ describe("D3 · a local-lane verdict reads weaker at the row, not only in the he
     expect(HONEST_DETAIL).toContain(
       '<a class="fy-row-lane fy-hit-pill" href="#sheet-lane">local</a>',
     );
-    expect(CSS).toContain('.fy-table tr[data-lane="local"] td[data-label="Verdict"] .fy-outcome { border-style: dashed; }');
+    expect(CSS).toContain('.fy-table tr[data-lane="local"] td[data-label="Verdict"] .fy-outcome { border-style: solid; }');
   });
 
   test("+local N is countable words, and a link to the rows it names", () => {
@@ -1836,14 +1830,12 @@ describe("D10 · the denominators are on the page", () => {
 });
 
 describe("D12 · three data states, three treatments", () => {
-  test("no answer is dashed and struck; info is not a pill at all", () => {
-    expect(CSS).toContain('.fy-node[data-verdict="unverified"] { border-style: dashed; border-color: var(--fy-na); }');
+  test("no answer uses a solid outline and struck label; info is not a pill at all", () => {
+    expect(CSS).toContain('.fy-node[data-verdict="unverified"] { border-style: solid; border-color: var(--fy-na); }');
     expect(CSS).toContain('.fy-node[data-verdict="unverified"] .fy-node-label { text-decoration: line-through;');
     expect(CSS).toContain('.fy-node[data-verdict="info"] .fy-node-verdict { color: var(--fy-muted); border: 0; padding: 0; }');
-    expect(CSS).toContain(".fy-oc-unverified { color: var(--fy-na); border-style: dashed; }");
+    expect(CSS).toContain(".fy-oc-unverified { color: var(--fy-na); border-style: solid; }");
     expect(CSS).toContain(".fy-oc-info { color: var(--fy-muted); border: 0; padding: 0;");
-    // the dotted-border pair that differed on one channel plus the word is gone
-    expect(CSS).not.toContain("border-style: dotted; border-color: var(--fy-na)");
   });
 });
 
@@ -1873,9 +1865,10 @@ describe("D6 + D7 · the chart plots the fact, and the lanes figure is ranked", 
     expect(chart.toLowerCase()).not.toContain("#0285ff");
     expect(chart).not.toContain("var(--fy-accent)");
     expect(CSS).not.toMatch(/\.fy-bar[\w-]* \{ fill: var\(--fy-accent\)/);
-    // two neutral fills, one of them a hatch, so they differ on texture too
-    expect(CSS).toContain(".fy-bar-local { fill: url(#fy-chart-hatch); }");
-    expect(chart).toContain('<pattern id="fy-chart-hatch"');
+    // Two distinct neutral fills and a matching legend, without patterns.
+    expect(CSS).toContain(".fy-bar-local { fill: var(--fy-dark-bar-local); }");
+    expect(CSS).toContain('.fy-chart-swatch[data-fill="local"] { background: var(--fy-dark-bar-local); }');
+    expect(chart).not.toContain("<pattern");
   });
 
   test("the caption describes what is drawn, with a key for the two fills", () => {
@@ -1932,9 +1925,9 @@ describe("D6 + D7 · the chart plots the fact, and the lanes figure is ranked", 
 });
 
 describe("D11 + D13 + D14 + D16 · the rest of the honesty list", () => {
-  test("D11 · meta is a dotted border, not a fifth shade", () => {
-    expect(CSS).toContain('.fy-refcard[data-reference-type="meta"] {\n  --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: dotted;\n}');
-    expect(CSS).toContain('.fy-legend-dot[data-reference-type="meta"] { --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: dotted; }');
+  test("D11 · meta uses a neutral outline, not a fifth shade", () => {
+    expect(CSS).toContain('.fy-refcard[data-reference-type="meta"] {\n  --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: solid;\n}');
+    expect(CSS).toContain('.fy-legend-dot[data-reference-type="meta"] { --fy-ref-bg: #ffffff; --fy-ref-edge: #6f6f74; border-style: solid; }');
   });
 
   test("D11 · green appears nowhere decorative", () => {
@@ -2336,8 +2329,8 @@ describe("S · the 390 structure, in the rules that produce it", () => {
     expect(tri).toContain('data-place="above-center"');
     expect(tri).toContain('data-place="above-start"');
     expect(tri).toContain('data-place="below-end"');
-    // T19 · hollow AND dashed, which D7 asked for and only half of which landed
-    expect(CSS).toContain(".fy-figure .fy-speed-node.fy-node-hollow { stroke-dasharray: 3 3; }");
+    expect(tri).toContain("fy-speed-node fy-node-hollow");
+    expect(CSS).not.toMatch(/\.fy-node-hollow\s*\{[^}]*stroke-dasharray/);
   });
 
   test("S7 + S8 · nested chips, counters and the kicker at 390", () => {

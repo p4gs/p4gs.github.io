@@ -5,7 +5,7 @@
  * pills, and the shared legend.
  *
  * Honesty invariants carried in the visuals: a phase with zero countable
- * controls renders HATCHED ("no evidence" — outside every denominator),
+ * controls uses a neutral fill ("no evidence" — outside every denominator),
  * never as a pass or a fail; percent labels come straight from the record.
  */
 import type { PhaseScore, Score } from "../../schema";
@@ -127,12 +127,12 @@ export function legendRow(): string {
   return `<div class="chain-legend">
   <span class="lg-item"><span class="lg-swatch lg-ok" aria-hidden="true"></span>verified</span>
   <span class="lg-item"><span class="lg-swatch lg-warn" aria-hidden="true"></span>needs attention</span>
-  <span class="lg-item"><span class="lg-swatch lg-hatch" aria-hidden="true"></span>unverified — outside the math</span>
+  <span class="lg-item"><span class="lg-swatch lg-unverified" aria-hidden="true"></span>unverified — outside the math</span>
 </div>`;
 }
 
 /**
- * Mini chain for directory cards: five dots colored by phase state (hatch
+ * Mini chain for directory cards: five dots colored by phase state (neutral fill
  * ring for no-evidence phases), each with its percent underneath.
  */
 export function miniChain(score: Score): string {
