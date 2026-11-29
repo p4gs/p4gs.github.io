@@ -109,7 +109,7 @@ ${chapterRail([
   installs the very files many controls check for. So we snapshot the file list first:
   <strong>evidence the scanner created never counts.</strong> And a check that could not
   run is <strong>unverified — a third state</strong> ${define("unverified")}. It is drawn
-  as a dashed ring and left out of the sums entirely. An unperformed check is never a
+  as an open ring and left out of the sums entirely. An unperformed check is never a
   verdict.</p>
   ${legend()}
   <p class="body-copy">Three things can produce a record, and they see different amounts.

@@ -21,7 +21,7 @@ const SHARED = sharedComponentCss({
   surface: "var(--leaf)", ground: "var(--paper)", ink: "var(--ink)", dim: "var(--muted)",
   muted: "var(--muted)", line: "var(--rule)", lineStrong: "var(--rule-strong)",
   accent: "var(--link)", pass: "var(--pass)", fail: "var(--fail)", warn: "var(--warn)",
-  hatch: "repeating-linear-gradient(130deg,#766b5d 0 1px,#ede6da 1px 5px)",
+  unverifiedFill: "#8d8275",
   mono: "var(--mono)", display: "var(--serif)", radius: "0", cardShadow: "none",
 });
 

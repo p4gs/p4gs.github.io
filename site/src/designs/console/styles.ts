@@ -28,7 +28,7 @@ export const CSS = `/* Console — dark instrument panel (single theme, dark-com
   --pass: #52D6A3;
   --fail: #E86A5A;
   --warn: #F2A85C;
-  --hatch: repeating-linear-gradient(45deg, #3A4763 0 3px, #141D31 3px 6px);
+  --unverified-fill: #44536e;
   --meter-grad: linear-gradient(90deg, #52D6A3, #6FD3E8);
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -117,7 +117,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 32px 72px; }
 .mfill { display: block; height: 100%; width: var(--w); }
 .m-pass { background: var(--meter-grad); box-shadow: 0 0 10px rgba(82, 214, 163, 0.5); }
 .m-fail { background: var(--fail); opacity: 0.85; }
-.m-unv { background: var(--hatch); }
+.m-unv { background: var(--unverified-fill); }
 .meter-stack { display: flex; flex-direction: column; gap: 13px; }
 
 /* home-hero orchestrated fill: script adds .is-live after first paint */
@@ -205,10 +205,10 @@ table.directory tbody tr:hover { background: rgba(111, 211, 232, 0.04); }
 .lane-ext { color: var(--dim); border: 1px solid var(--line); }
 .lane-unsigned { color: var(--warn); border: 1px solid rgba(242, 168, 92, 0.5); }
 /* Local lane reads quieter than auth on purpose: attributable, weaker evidence. */
-.lane-local { color: var(--dim); border: 1px dashed var(--line); }
+.lane-local { color: var(--dim); border: 1px solid var(--line); }
 .lane-local-overlay {
   margin-left: 6px; font-size: 10px; padding: 2px 7px;
-  color: var(--dim); border: 1px dashed var(--line);
+  color: var(--dim); border: 1px solid var(--line);
 }
 .cov-note {
   display: block; margin-top: 6px; font-family: var(--mono); font-size: 11.5px;
@@ -224,7 +224,7 @@ table.directory tbody tr:hover { background: rgba(111, 211, 232, 0.04); }
   overflow-x: auto; background: var(--panel-soft); border: 1px solid var(--line-soft);
   border-radius: 8px; padding: 12px 14px; font-family: var(--mono); font-size: 12.5px;
 }
-.nudge-local { border-left: 2px dashed var(--line); padding-left: 16px; }
+.nudge-local { border-left: 2px solid var(--line); padding-left: 16px; }
 .nudge-coverage { border-left: 2px solid var(--warn); padding-left: 16px; }
 .dir-sortbar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px;
@@ -244,7 +244,7 @@ table.directory tbody tr:hover { background: rgba(111, 211, 232, 0.04); }
 .key-swatch { width: 22px; height: 8px; border-radius: 2px; display: inline-block; border: 1px solid var(--line-soft); }
 .key-pass { background: var(--meter-grad); border-color: transparent; }
 .key-fail { background: var(--fail); border-color: transparent; }
-.key-unv { background: var(--hatch); }
+.key-unv { background: var(--unverified-fill); }
 
 /* ---------- repo detail ---------- */
 .crumbs { padding: 28px 0 0; font-family: var(--mono); font-size: 13px; }
@@ -269,11 +269,11 @@ tr.oc-pass .outcome { color: var(--pass); }
 tr.oc-fail .outcome { color: var(--fail); }
 tr.oc-gap .outcome { color: var(--warn); }
 tr.oc-unverified .outcome { color: var(--dim); }
-tr.oc-unverified .outcome .oc-chip { background: var(--hatch); border-radius: 3px; padding: 1px 6px; }
+tr.oc-unverified .outcome .oc-chip { background: var(--unverified-fill); border-radius: 3px; padding: 1px 6px; }
 tr.oc-info .outcome { color: var(--faint); }
 tr.out-of-scope td { opacity: 0.45; }
 .oos { font-family: var(--mono); font-size: 10.5px; color: var(--faint); border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 6px; }
-.raw { display: inline-block; font-family: var(--mono); font-size: 10.5px; color: var(--warn); border: 1px dashed rgba(242, 168, 92, 0.5); border-radius: 4px; padding: 1px 6px; margin-left: 7px; }
+.raw { display: inline-block; font-family: var(--mono); font-size: 10.5px; color: var(--warn); border: 1px solid rgba(242, 168, 92, 0.5); border-radius: 4px; padding: 1px 6px; margin-left: 7px; }
 .reason { color: var(--dim); }
 table.controls details { margin-top: 4px; }
 table.controls summary { cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--accent); }

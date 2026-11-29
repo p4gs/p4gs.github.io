@@ -67,7 +67,7 @@ export function renderMethodology(): string {
     which installs the very files many controls check for. So we snapshot the file
     list first: <strong>evidence the scanner created never counts.</strong> And a
     check that could not run is <strong>unverified — a third state</strong>
-    ${define("unverified")}. It is shown hatched, and left out of the sums entirely. An unperformed
+    ${define("unverified")}. It is labelled unverified, and left out of the sums entirely. An unperformed
     check is never a verdict. A chain with a missing link is shown with the link missing.</p>
     <p class="tx-defs" id="trust">Three things can produce a record, and they see different
     amounts. That is the ${defineTerm("lane")}, shown as a badge on every listing. It
